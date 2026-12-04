@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garima Mathanker - Portfolio</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--text:#17211d;--muted:#56635d;--accent:#0f766e;--line:#dde3de}
+@media (prefers-color-scheme:dark){:root{--bg:#101614;--card:#18201d;--text:#e8eeeb;--muted:#9dada6;--accent:#4fd1c0;--line:#29342f}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+aside{position:fixed;inset:0 auto 0 0;width:250px;padding:40px 28px;border-right:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:28px;overflow-y:auto}
+aside strong{font-size:1.3rem;line-height:1.25}
+nav{display:flex;flex-direction:column;gap:6px}
+nav a{text-decoration:none;color:var(--muted);transition:transform .2s,color .2s}
+nav a:hover{color:var(--accent);transform:translateX(5px)}
+main{margin-left:250px;padding:0 6vw;max-width:1200px}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;margin-bottom:16px}
+h2{font-size:1.5rem;margin-bottom:24px}
+h3{font-size:1.1rem;margin-bottom:6px}
+.muted{color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{padding:10px 20px;border:1px solid var(--accent);border-radius:8px;text-decoration:none}
+.btn.main{background:var(--accent);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:12px 0}
+.tags li{font-size:.8rem;border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+ul.plain{padding-left:20px}
+footer{padding:28px 0;color:var(--muted);font-size:.9rem}
+@media (max-width:760px){
+ aside{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);padding:22px;gap:14px}
+ nav{flex-direction:row;flex-wrap:wrap;gap:14px}
+ main{margin-left:0;padding:0 22px}
+ section{padding:44px 0}
+}
+
+/* ---------- Animations ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes drift{to{transform:translate(-90px,70px) scale(1.25)}}
+@keyframes grow{to{transform:scaleX(1)}}
+
+/* hero: items appear one after another */
+#home>*{animation:rise .7s ease both}
+#home>:nth-child(2){animation-delay:.15s}
+#home>:nth-child(3){animation-delay:.3s}
+
+/* moving gradient text */
+.glow{background:linear-gradient(90deg,var(--accent),#7c6cf0,var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+
+/* soft floating background shape */
+body::before{content:"";position:fixed;top:-100px;right:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--accent),transparent 70%);opacity:.18;pointer-events:none;animation:drift 12s ease-in-out infinite alternate}
+
+/* cards and buttons: hover effect */
+.card{transition:translate .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:none;translate:0 -8px;box-shadow:0 14px 30px rgb(15 118 110 / .22)}
+.btn{transition:translate .2s,box-shadow .2s}
+.btn:hover{translate:0 -3px;box-shadow:0 8px 18px rgb(15 118 110 / .3)}
+
+/* heading underline */
+h2::after{content:"";display:block;width:56px;height:4px;margin-top:6px;border-radius:4px;background:var(--accent)}
+
+/* scroll progress bar */
+body::after{content:"";position:fixed;top:0;left:0;right:0;height:4px;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:10}
+
+/* scroll effects (only in browsers that support them) */
+@supports (animation-timeline:view()){
+  body::after{animation:grow linear both;animation-timeline:scroll()}
+  section:not(#home) h2,section:not(#home) .card,#experience p,#education li,#contact p{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ---------- Pages ---------- */
+section{border-bottom:0;min-height:calc(100vh - 90px)}
+.js section{display:none}
+.js section.active{display:block}
+nav a[aria-current]{color:var(--accent);font-weight:700}
+footer{border-top:1px solid var(--line)}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<aside>
+  <strong>Garima<br>Mathanker</strong>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</aside>
+
+<main>
+  <section id="home">
+    <h1>Software Developer building <span class="glow">AI and data</span> applications</h1>
+    <p class="muted">2026 B.Tech Computer Science graduate. I build web apps with Django, Flask and FastAPI, and work with NLP, LLMs and data. Open to fresher Software Developer roles in Indore, Pune, Bangalore and Delhi.</p>
+    <div class="btns">
+      <a class="btn main" href="#projects">View projects</a>
+      <a class="btn" href="https://github.com/Garimamathanker" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/garima-mathanker/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="grid" style="margin-top:40px">
+      <div class="card"><h3>5 projects</h3><p>Web, AI and data work.</p></div>
+      <div class="card"><h3>3 hackathons</h3><p>Including Smart India Hackathon 2025.</p></div>
+      <div class="card"><h3>Internship</h3><p>Data Analyst at RPS Business Solutions.</p></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p>I am Garima Mathanker, a Computer Science Engineering graduate (2026). I like turning ideas into working applications, from the web interface to the backend and database.</p>
+    <p style="margin:14px 0 26px">My work includes Python web development, NLP-based resume parsing, data analysis with SQL and Power BI, and exploring LLMs and Generative AI.</p>
+    <div class="grid">
+      <div class="card"><h3>Web development</h3><p>Applications with Django, Flask and FastAPI.</p></div>
+      <div class="card"><h3>AI and NLP</h3><p>Text processing with spaCy and NLTK, and apps using LLM APIs.</p></div>
+      <div class="card"><h3>Data</h3><p>SQL, Python and Power BI for analysis.</p></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="grid">
+      <div class="card"><h3>Languages</h3><p>Python, SQL, JavaScript, C#</p></div>
+      <div class="card"><h3>Web</h3><p>Django, Flask, FastAPI, HTML, CSS</p></div>
+      <div class="card"><h3>Data</h3><p>PostgreSQL, MongoDB, Power BI</p></div>
+      <div class="card"><h3>AI / NLP</h3><p>spaCy, NLP, LLMs, Generative AI</p></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Drone Incident Response System</h3>
+        <p>A software project exploring how drones can support live incident response.</p>
+        <ul class="tags"><li>Python</li><li>Drones</li></ul>
+        <a href="https://github.com/Garimamathanker/flytbase-incident-response" target="_blank" rel="noopener">View code</a>
+      </article>
+      <article class="card">
+        <h3>AI Automated CV Parser</h3>
+        <p>Extracts key details from PDF resumes using NLP-based entity recognition.</p>
+        <ul class="tags"><li>Flask</li><li>spaCy</li><li>MongoDB</li><li>PyPDF2</li></ul>
+        <a href="https://github.com/Garimamathanker/Ai-Automated-CV-Parser" target="_blank" rel="noopener">View code</a>
+      </article>
+      <article class="card">
+        <h3>Prompt-to-Course Generator</h3>
+        <p>Generates a course from a text prompt using the Gemini API.</p>
+        <ul class="tags"><li>React</li><li>Node.js</li><li>Gemini API</li></ul>
+        <a href="https://github.com/Garimamathanker/Prompt-To-Course" target="_blank" rel="noopener">View code</a>
+      </article>
+      <article class="card">
+        <h3>CSV Comparator ETL</h3>
+        <p>ETL tool for comparing CSV data.</p>
+        <ul class="tags"><li>ETL</li><li>CSV</li></ul>
+        <a href="https://github.com/Garimamathanker/csv-comparator-etl" target="_blank" rel="noopener">View code</a>
+      </article>
+      <article class="card">
+        <h3>AI Chatbot Assistant</h3>
+        <p>Rule-based chatbot with a web interface.</p>
+        <ul class="tags"><li>NLTK</li><li>Flask</li></ul>
+        <a href="https://github.com/Garimamathanker/AI-Chatbot-Assistant" target="_blank" rel="noopener">View code</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <h3>Data Analyst Intern, RPS Business Solutions</h3>
+    <p class="muted">March 2025 - September 2025</p>
+    <p>Worked on data analysis using SQL, Python and Power BI.</p>
+  </section>
+
+  <section id="education">
+    <h2>Education and achievements</h2>
+    <h3>B.Tech, Computer Science Engineering (2026)</h3>
+    <p class="muted">Chameli Devi Group of Institutions, Indore. CGPA 7.80</p>
+    <h3 style="margin-top:24px">Certifications</h3>
+    <ul class="plain">
+      <li>AWS Cloud Foundations</li>
+      <li>Python (Infosys Springboard)</li>
+      <li>SQL (HackerRank)</li>
+      <li>Anthropic and Google credentials (Coursera)</li>
+    </ul>
+    <h3 style="margin-top:24px">Hackathons</h3>
+    <ul class="plain">
+      <li>Smart India Hackathon 2025</li>
+      <li>Adobe India Hackathon 2025</li>
+      <li>Hackwave 2.0 (2026)</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p style="margin-bottom:22px">Have an opportunity or a question? I would be happy to hear from you.</p>
+    <div class="grid">
+      <div class="card"><h3>Email</h3><p><a href="mailto:garimamathanker16@gmail.com">garimamathanker16@gmail.com</a></p></div>
+      <div class="card"><h3>LinkedIn</h3><p><a href="https://www.linkedin.com/in/garima-mathanker/" target="_blank" rel="noopener">garima-mathanker</a></p></div>
+      <div class="card"><h3>GitHub</h3><p><a href="https://github.com/Garimamathanker" target="_blank" rel="noopener">Garimamathanker</a></p></div>
+    </div>
+  </section>
+
+  <footer>Garima Mathanker</footer>
+</main>
+
+<script>
+const pages=[...document.querySelectorAll('main section')];
+function showPage(){
+  const page=pages.find(p=>'#'+p.id===location.hash)||pages[0];
+  pages.forEach(p=>p.classList.toggle('active',p===page));
+  document.querySelectorAll('nav a').forEach(a=>
+    a.hash==='#'+page.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0);
+  requestAnimationFrame(()=>scrollTo(0,0));
+}
+addEventListener('hashchange',showPage);
+addEventListener('load',showPage);
+showPage();
+</script>
+
+</body>
+</html>
